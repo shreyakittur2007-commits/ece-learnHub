@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE LearnHub - Home</title>
+<style>
+/* ECE LearnHub - shared stylesheet */
+:root{
+  --primary:#1b3a6b;
+  --primary-dark:#10264a;
+  --secondary:#2f6fb5;
+  --accent:#f57c00;
+  --light:#f4f7fb;
+  --text:#222;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6;}
+img{max-width:100%;display:block;}
+
+/* ---------- header ---------- */
+header{background:var(--primary-dark);color:#fff;padding:12px 48px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;}
+.logo-mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#ffb74d);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;}
+.logo span{color:var(--accent);}
+nav a{color:#fff;text-decoration:none;margin-left:10px;padding:8px 16px;border-radius:20px;font-weight:500;transition:.25s;}
+nav a:hover,nav a.active{background:var(--accent);}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(120deg,var(--primary-dark),var(--secondary));color:#fff;padding:70px 48px;}
+.hero-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:40px;}
+.hero-text{flex:1;}
+.hero-text .tag{display:inline-block;background:rgba(255,255,255,.15);padding:4px 14px;border-radius:20px;font-size:.85rem;margin-bottom:14px;}
+.hero h2{font-size:2.6rem;line-height:1.2;margin-bottom:14px;}
+.hero h2 em{color:#ffb74d;font-style:normal;}
+.hero p{margin-bottom:24px;max-width:520px;opacity:.95;}
+.hero-img{flex:1;}
+.hero-img img{border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.4);}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 28px;border-radius:30px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font-size:1rem;transition:.25s;box-shadow:0 4px 12px rgba(245,124,0,.4);}
+.btn:hover{background:#d86a00;transform:translateY(-2px);}
+.btn.outline{background:transparent;border:2px solid #fff;box-shadow:none;margin-left:10px;}
+.btn.outline:hover{background:#fff;color:var(--primary);}
+
+/* ---------- stats ---------- */
+.stats{background:var(--accent);color:#fff;}
+.stats-inner{max-width:1000px;margin:auto;display:flex;justify-content:space-around;flex-wrap:wrap;padding:20px;text-align:center;}
+.stat b{display:block;font-size:2rem;line-height:1.1;}
+.stat span{font-size:.9rem;}
+
+/* ---------- sections ---------- */
+section{padding:50px 48px;max-width:1100px;margin:auto;}
+.title{text-align:center;margin-bottom:30px;}
+.title h3{color:var(--primary);font-size:1.8rem;}
+.title h3::after{content:"";display:block;width:70px;height:4px;background:var(--accent);margin:8px auto 0;border-radius:3px;}
+.title p{color:#555;margin-top:8px;}
+.cards{display:flex;gap:22px;flex-wrap:wrap;}
+.card{flex:1 1 260px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1);transition:.25s;}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,.18);}
+.card img.cover{width:100%;height:auto;aspect-ratio:400/220;border-radius:0;}
+.card .body{padding:18px 20px 22px;}
+.card h4{color:var(--primary);margin-bottom:6px;font-size:1.15rem;}
+.card.feature{text-align:center;padding:26px 20px;}
+.card.feature img{width:72px;height:72px;margin:0 auto 14px;border-radius:18px;}
+.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:12px;color:#fff;margin-top:8px;}
+.beginner{background:#2e7d32;} .intermediate{background:#ef6c00;} .advanced{background:#c62828;}
+
+.band{background:var(--light);}
+.band-inner{max-width:1100px;margin:auto;padding:50px 48px;}
+.sdg{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;}
+.sdg-item{display:flex;align-items:center;gap:18px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 4px 16px rgba(0,0,0,.1);flex:1 1 380px;}
+.sdg-item img{width:130px;border-radius:10px;flex-shrink:0;}
+.sdg-item h4{color:var(--primary);}
+
+.cta{background:linear-gradient(120deg,var(--primary),var(--secondary));color:#fff;text-align:center;padding:50px 20px;}
+.cta h3{font-size:1.7rem;margin-bottom:8px;}
+.cta p{margin-bottom:20px;}
+
+/* ---------- inner page banner ---------- */
+.banner{background:linear-gradient(120deg,var(--primary-dark),var(--secondary));color:#fff;text-align:center;padding:48px 20px;}
+.banner h2{font-size:2.2rem;}
+.banner p{opacity:.9;}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1);}
+th,td{padding:12px 14px;text-align:left;}
+th{background:var(--primary);color:#fff;}
+tr:nth-child(even){background:var(--light);}
+tr:hover td{background:#fff3e0;}
+
+/* ---------- contact ---------- */
+.contact-grid{display:flex;gap:36px;flex-wrap:wrap;}
+.contact-form{flex:1 1 380px;}
+.contact-info{flex:1 1 300px;display:flex;flex-direction:column;gap:16px;}
+form{display:flex;flex-direction:column;gap:8px;background:var(--light);padding:26px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.08);}
+label{font-weight:600;color:var(--primary);font-size:.9rem;}
+input,select,textarea{padding:11px;border:1px solid #b6c1d6;border-radius:8px;font-size:1rem;font-family:inherit;}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent);}
+.info-card{display:flex;align-items:center;gap:16px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 4px 16px rgba(0,0,0,.1);}
+.info-card img{width:54px;height:54px;border-radius:14px;flex-shrink:0;}
+.info-card h4{color:var(--primary);font-size:1rem;}
+.info-card p{font-size:.9rem;color:#444;}
+.illus{border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.15);}
+
+/* ---------- footer ---------- */
+footer{background:var(--primary-dark);color:#cfd8e8;margin-top:0;}
+.foot-inner{max-width:1100px;margin:auto;padding:30px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+footer h5{color:#fff;margin-bottom:6px;font-size:1rem;}
+footer a{color:#ffb74d;text-decoration:none;display:block;font-size:.92rem;}
+.copy{text-align:center;padding:12px;background:#0a1a33;font-size:.85rem;}
+
+@media(max-width:700px){
+  header{flex-direction:column;gap:8px;padding:12px;}
+  nav a{margin:2px;padding:6px 12px;}
+  .hero{padding:40px 20px;} .hero-inner{flex-direction:column;} .hero h2{font-size:1.9rem;}
+  section,.band-inner{padding:34px 20px;}
+  .foot-inner{padding:24px 20px;}
+  .sdg-item{flex-direction:column;text-align:center;}
+}
+
+/* ---------- tools: language, dark mode, text size ---------- */
+.tools{display:flex;gap:6px;align-items:center;}
+.tools select,.tools button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:5px 9px;font-size:.9rem;cursor:pointer;font-family:inherit;}
+.tools select option{color:#000;}
+.tools button:hover,.tools select:hover{background:var(--accent);}
+header{gap:14px;flex-wrap:wrap;}
+.filter{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px;}
+.filter input{padding:10px 16px;border:1px solid #b6c1d6;border-radius:30px;min-width:230px;}
+.fbtn{padding:8px 18px;border:2px solid var(--primary);background:#fff;color:var(--primary);border-radius:30px;cursor:pointer;font-weight:600;font-family:inherit;}
+.fbtn.on,.fbtn:hover{background:var(--primary);color:#fff;}
+/* dark theme */
+body.dark{background:#0f172a;color:#e5e7eb;}
+body.dark .card,body.dark .sdg-item,body.dark .info-card,body.dark form,body.dark .fbtn{background:#1e293b;color:#e5e7eb;}
+body.dark .band{background:#111c33;}
+body.dark .title h3,body.dark .card h4,body.dark .sdg-item h4,body.dark .info-card h4,body.dark label{color:#ffb74d;}
+body.dark .title p,body.dark .info-card p{color:#aab4c5;}
+body.dark tr:nth-child(even){background:#1b2740;} body.dark td{color:#e5e7eb;} body.dark tr:hover td{background:#33415a;}
+body.dark input,body.dark select,body.dark textarea{background:#0f172a;color:#e5e7eb;border-color:#475569;}
+body.dark .filter input{background:#1e293b;}
+body.dark .fbtn{border-color:#ffb74d;color:#ffb74d;} body.dark .fbtn.on,body.dark .fbtn:hover{background:#ffb74d;color:#0f172a;}
+
+</style>
+<script>
+/* ECE LearnHub - language, theme, text size and course filter */
+var T={
+"Home":["होम","ಮುಖಪುಟ","హోమ్"],"Courses":["कोर्स","ಕೋರ್ಸ್‌ಗಳು","కోర్సులు"],"Contact":["संपर्क","ಸಂಪರ್ಕ","సంప్రదించండి"],
+"Free • Simple • For every ECE student":["मुफ़्त • सरल • हर ECE छात्र के लिए","ಉಚಿತ • ಸರಳ • ಪ್ರತಿ ECE ವಿದ್ಯಾರ್ಥಿಗಾಗಿ","ఉచితం • సులభం • ప్రతి ECE విద్యార్థికి"],
+"Learn Electronics.":["इलेक्ट्रॉनिक्स सीखें।","ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಕಲಿಯಿರಿ.","ఎలక్ట్రానిక్స్ నేర్చుకోండి."],
+"Build the Future.":["भविष्य बनाएँ।","ಭವಿಷ್ಯವನ್ನು ರೂಪಿಸಿ.","భవిష్యత్తును నిర్మించండి."],
+"Explore Courses":["कोर्स देखें","ಕೋರ್ಸ್‌ಗಳನ್ನು ನೋಡಿ","కోర్సులను చూడండి"],
+"Ask a Doubt":["संदेह पूछें","ಸಂದೇಹ ಕೇಳಿ","సందేహం అడగండి"],
+"Core Subjects":["मुख्य विषय","ಮುಖ್ಯ ವಿಷಯಗಳು","ముఖ్య సబ్జెక్టులు"],
+"Key Topics":["मुख्य टॉपिक","ಪ್ರಮುಖ ವಿಷಯಾಂಶಗಳು","ముఖ్య అంశాలు"],
+"Free Access":["मुफ़्त पहुँच","ಉಚಿತ ಪ್ರವೇಶ","ఉచిత యాక్సెస్"],
+"UN SDGs Supported":["UN SDG समर्थित","UN SDG ಬೆಂಬಲ","UN SDG మద్దతు"],
+"Why ECE LearnHub?":["ECE LearnHub क्यों?","ECE LearnHub ಏಕೆ?","ECE LearnHub ఎందుకు?"],
+"Everything an electronics student needs, in one place.":["इलेक्ट्रॉनिक्स छात्र की ज़रूरत की हर चीज़, एक जगह।","ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ವಿದ್ಯಾರ್ಥಿಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ.","ఎలక్ట్రానిక్స్ విద్యార్థికి కావలసినవన్నీ ఒకే చోట."],
+"Simple Notes":["सरल नोट्स","ಸರಳ ಟಿಪ್ಪಣಿಗಳು","సులభమైన నోట్స్"],
+"Industry Ready":["उद्योग के लिए तैयार","ಉದ್ಯಮಕ್ಕೆ ಸಿದ್ಧ","పరిశ్రమకు సిద్ధం"],
+"Popular Subjects":["लोकप्रिय विषय","ಜನಪ್ರಿಯ ವಿಷಯಗಳು","ప్రసిద్ధ సబ్జెక్టులు"],
+"Start with the most visited subjects.":["सबसे ज़्यादा देखे गए विषयों से शुरू करें।","ಹೆಚ್ಚು ವೀಕ್ಷಿಸಿದ ವಿಷಯಗಳಿಂದ ಆರಂಭಿಸಿ.","ఎక్కువగా చూసే సబ్జెక్టులతో ప్రారంభించండి."],
+"Sustainable Development Goals":["सतत विकास लक्ष्य","ಸುಸ್ಥಿರ ಅಭಿವೃದ್ಧಿ ಗುರಿಗಳು","స్థిరమైన అభివృద్ధి లక్ష్యాలు"],
+"SDG 4 - Quality Education":["SDG 4 - गुणवत्तापूर्ण शिक्षा","SDG 4 - ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ","SDG 4 - నాణ్యమైన విద్య"],
+"Ready to start learning?":["सीखना शुरू करने के लिए तैयार?","ಕಲಿಯಲು ಸಿದ್ಧರಿದ್ದೀರಾ?","నేర్చుకోవడానికి సిద్ధమా?"],
+"View All Courses":["सभी कोर्स देखें","ಎಲ್ಲಾ ಕೋರ್ಸ್‌ಗಳನ್ನು ನೋಡಿ","అన్ని కోర్సులను చూడండి"],
+"Quick Links":["त्वरित लिंक","ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು","త్వరిత లింకులు"],
+"Institution":["संस्थान","ಸಂಸ್ಥೆ","సంస్థ"],
+"Our Courses":["हमारे कोर्स","ನಮ್ಮ ಕೋರ್ಸ್‌ಗಳು","మా కోర్సులు"],
+"Available Subjects":["उपलब्ध विषय","ಲಭ್ಯವಿರುವ ವಿಷಯಗಳು","అందుబాటులో ఉన్న సబ్జెక్టులు"],
+"Choose a subject and start learning.":["विषय चुनें और सीखना शुरू करें।","ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಕಲಿಯಲು ಆರಂಭಿಸಿ.","సబ్జెక్టు ఎంచుకుని నేర్చుకోవడం ప్రారంభించండి."],
+"Basic Electronics":["बेसिक इलेक्ट्रॉनिक्स","ಮೂಲ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್","ప్రాథమిక ఎలక్ట్రానిక్స్"],
+"Digital Electronics":["डिजिटल इलेक्ट्रॉनिक्स","ಡಿಜಿಟಲ್ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್","డిజిటల్ ఎలక్ట్రానిక్స్"],
+"Analog Communication":["एनालॉग संचार","ಅನಲಾಗ್ ಸಂವಹನ","అనలాగ్ కమ్యూనికేషన్"],
+"Embedded Systems":["एम्बेडेड सिस्टम","ಎಂಬೆಡೆಡ್ ಸಿಸ್ಟಮ್ಸ್","ఎంబెడెడ్ సిస్టమ్స్"],
+"VLSI Design":["VLSI डिज़ाइन","VLSI ವಿನ್ಯಾಸ","VLSI డిజైన్"],
+"Beginner":["शुरुआती","ಆರಂಭಿಕ","ప్రారంభ"],"Intermediate":["मध्यम","ಮಧ್ಯಮ","మధ్యస్థ"],"Advanced":["उन्नत","ಸುಧಾರಿತ","అధునాతన"],
+"Course Summary":["कोर्स सारांश","ಕೋರ್ಸ್ ಸಾರಾಂಶ","కోర్సు సారాంశం"],
+"Featured Topics":["खास टॉपिक","ವಿಶೇಷ ವಿಷಯಗಳು","ప్రత్యేక అంశాలు"],
+"Logic Gates":["लॉजिक गेट","ಲಾಜಿಕ್ ಗೇಟ್‌ಗಳು","లాజిక్ గేట్లు"],
+"Op-Amp Circuits":["ऑप-एम्प सर्किट","ಆಪ್-ಆಂಪ್ ಸರ್ಕ್ಯೂಟ್‌ಗಳು","ఆప్-ఆంప్ సర్క్యూట్లు"],
+"IoT Basics":["IoT की मूल बातें","IoT ಮೂಲಗಳು","IoT ప్రాథమికాలు"],
+"Contact Us":["संपर्क करें","ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ","మమ్మల్ని సంప్రదించండి"],
+"Name":["नाम","ಹೆಸರು","పేరు"],"Email":["ईमेल","ಇಮೇಲ್","ఈమెయిల్"],"Message":["संदेश","ಸಂದೇಶ","సందేశం"],
+"Subject of interest":["रुचि का विषय","ಆಸಕ್ತಿಯ ವಿಷಯ","ఆసక్తి గల సబ్జెక్టు"],
+"Send Message":["संदेश भेजें","ಸಂದೇಶ ಕಳುಹಿಸಿ","సందేశం పంపండి"],
+"Address":["पता","ವಿಳಾಸ","చిరునామా"],"Reply Time":["उत्तर का समय","ಉತ್ತರ ಸಮಯ","సమాధాన సమయం"],
+"All":["सभी","ಎಲ್ಲಾ","అన్నీ"],
+"Search subjects...":["विषय खोजें...","ವಿಷಯ ಹುಡುಕಿ...","సబ్జెక్టులు వెతకండి..."]
+};
+var LANGS=["en","hi","kn","te"],NAMES=["English","हिन्दी","ಕನ್ನಡ","తెలుగు"];
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function walk(n,i){
+  if(n.nodeType===3){var t=n.nodeValue.trim();if(!t)return;
+    if(n._o===undefined)n._o=n.nodeValue;var k=n._o.trim();
+    if(T[k])n.nodeValue=i<0?n._o:n._o.replace(k,T[k][i]);return;}
+  if(n.nodeType===1&&!/SCRIPT|STYLE|SELECT/.test(n.tagName)){
+    if(n.placeholder&&T[n.dataset.ph||(n.dataset.ph=n.placeholder)])n.placeholder=i<0?n.dataset.ph:T[n.dataset.ph][i];
+    n.childNodes.forEach(function(c){walk(c,i);});}
+}
+function setLang(code){var i=LANGS.indexOf(code)-1;walk(document.body,i);document.documentElement.lang=code;store("lang",code);}
+function setSize(d){var s=Math.min(130,Math.max(85,(parseInt(store("size"))||100)+d));document.documentElement.style.fontSize=s+"%";store("size",s);}
+function setDark(on){document.body.classList.toggle("dark",on);store("dark",on?"1":"0");}
+document.addEventListener("DOMContentLoaded",function(){
+  var h=document.querySelector("header"),d=document.createElement("div");d.className="tools";
+  d.innerHTML='<select id="lang" aria-label="Language">'+LANGS.map(function(c,j){return'<option value="'+c+'">'+NAMES[j]+'</option>';}).join("")+'</select><button id="dk" title="Dark mode">&#9790;</button><button id="sm" title="Smaller text">A-</button><button id="lg" title="Larger text">A+</button>';
+  h.appendChild(d);
+  var l=store("lang")||"en";document.getElementById("lang").value=l;
+  document.getElementById("lang").onchange=function(){setLang(this.value);};
+  document.getElementById("dk").onclick=function(){setDark(!document.body.classList.contains("dark"));};
+  document.getElementById("sm").onclick=function(){setSize(-8);};document.getElementById("lg").onclick=function(){setSize(8);};
+  setDark(store("dark")==="1");setSize(0);setLang(l);
+  var q=document.getElementById("q");
+  if(q){var lv="all";
+    var run=function(){document.querySelectorAll("[data-sub]").forEach(function(c){
+      var ok=c.textContent.toLowerCase().indexOf(q.value.toLowerCase())>-1&&(lv=="all"||c.querySelector(".badge").classList.contains(lv));
+      c.style.display=ok?"":"none";});};
+    q.oninput=run;
+    document.querySelectorAll(".fbtn").forEach(function(b){b.onclick=function(){
+      document.querySelectorAll(".fbtn").forEach(function(x){x.classList.remove("on");});b.classList.add("on");lv=b.dataset.lv;run();};});
+  }
+});
+
+</script>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-mark">&#9889;</div>ECE <span>LearnHub</span></div>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="tag">Free &bull; Simple &bull; For every ECE student</span>
+      <h2>Learn Electronics.<br><em>Build the Future.</em></h2>
+      <p>A free web portal that helps Electronics and Communication Engineering students learn core subjects through simple notes, topic lists and useful resources.</p>
+      <a href="courses.html" class="btn">Explore Courses</a>
+      <a href="contact.html" class="btn outline">Ask a Doubt</a>
+    </div>
+    <div class="hero-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQyMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGQyMzQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWY1ZmE4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNDAsMTYwIEwxODAsMTYwIEwxNTAsMTIwIEw2MCwxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRkZDBlMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iMTIwIiByPSI2IiBmaWxsPSIjMGQyMzQ3IiBzdHJva2U9IiM0ZGQwZTEiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zNjAsMTYwIEw0MjAsMTYwIEw0NTAsMjAwIEw1NDAsMjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmI3NGQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI1NDAiIGN5PSIyMDAiIHI9IjYiIGZpbGw9IiMwZDIzNDciIHN0cm9rZT0iI2ZmYjc0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI0MCwxOTAgTDE3MCwxOTAgTDE0MCwxNDIgTDYwLDE0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiNzRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjAiIGN5PSIxNDIiIHI9IjYiIGZpbGw9IiMwZDIzNDciIHN0cm9rZT0iI2ZmYjc0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTM2MCwxOTAgTDQzMCwxOTAgTDQ2MCwyMzggTDU0MCwyMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRkZDBlMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjIzOCIgcj0iNiIgZmlsbD0iIzBkMjM0NyIgc3Ryb2tlPSIjNGRkMGUxIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjQwLDIzMCBMMTYwLDIzMCBMMTMwLDE3NCBMNjAsMTc0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZGQwZTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjE3NCIgcj0iNiIgZmlsbD0iIzBkMjM0NyIgc3Ryb2tlPSIjNGRkMGUxIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzYwLDIzMCBMNDQwLDIzMCBMNDcwLDI4NiBMNTQwLDI4NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiNzRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNTQwIiBjeT0iMjg2IiByPSI2IiBmaWxsPSIjMGQyMzQ3IiBzdHJva2U9IiNmZmI3NGQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yNDAsMjYwIEwxNTAsMjYwIEwxMjAsMTk2IEw2MCwxOTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYjc0ZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iMTk2IiByPSI2IiBmaWxsPSIjMGQyMzQ3IiBzdHJva2U9IiNmZmI3NGQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zNjAsMjYwIEw0NTAsMjYwIEw0ODAsMzI0IEw1NDAsMzI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZGQwZTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI1NDAiIGN5PSIzMjQiIHI9IjYiIGZpbGw9IiMwZDIzNDciIHN0cm9rZT0iIzRkZDBlMSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI3MCwxNTAgTDI3MCwxMDAgTDIzMCw2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGRkMGUxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNjAiIHI9IjYiIGZpbGw9IiMwZDIzNDciIHN0cm9rZT0iIzRkZDBlMSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI3MCwyNzAgTDI3MCwzMjAgTDIzMCwzNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYjc0ZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjIzMCIgY3k9IjM2MCIgcj0iNiIgZmlsbD0iIzBkMjM0NyIgc3Ryb2tlPSIjZmZiNzRkIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzAwLDE1MCBMMzAwLDg4IEwzMDAsNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRkZDBlMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjYwIiByPSI2IiBmaWxsPSIjMGQyMzQ3IiBzdHJva2U9IiM0ZGQwZTEiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMDAsMjcwIEwzMDAsMzMyIEwzMDAsMzYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmI3NGQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzNjAiIHI9IjYiIGZpbGw9IiMwZDIzNDciIHN0cm9rZT0iI2ZmYjc0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTMzMCwxNTAgTDMzMCw3NiBMMzcwLDYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZGQwZTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSIzNzAiIGN5PSI2MCIgcj0iNiIgZmlsbD0iIzBkMjM0NyIgc3Ryb2tlPSIjNGRkMGUxIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzMwLDI3MCBMMzMwLDM0NCBMMzcwLDM2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiNzRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iMzcwIiBjeT0iMzYwIiByPSI2IiBmaWxsPSIjMGQyMzQ3IiBzdHJva2U9IiNmZmI3NGQiIHN0cm9rZS13aWR0aD0iMyIvPgo8cmVjdCB4PSIyNDAiIHk9IjE1MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMCIgZmlsbD0iIzEwMjMzZiIgc3Ryb2tlPSIjNGRkMGUxIiBzdHJva2Utd2lkdGg9IjQiLz4KPHJlY3QgeD0iMjU4IiB5PSIxNjgiIHdpZHRoPSI4NCIgaGVpZ2h0PSI4NCIgcng9IjYiIGZpbGw9IiMxNjM2NWYiLz4KPHRleHQgeD0iMzAwIiB5PSIyMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiNmZmI3NGQiPkVDRTwvdGV4dD4KPHRleHQgeD0iMzAwIiB5PSIyNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2IzZTVmYyI+TGVhcm5IdWIgSUM8L3RleHQ+CjxnIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yNSI+PGNpcmNsZSBjeD0iNDAiIGN5PSIzMCIgcj0iMyIvPjxjaXJjbGUgY3g9IjU2MCIgY3k9IjQwIiByPSIzIi8+PGNpcmNsZSBjeD0iNTcwIiBjeT0iMzgwIiByPSIzIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzOTAiIHI9IjMiLz48L2c+Cjwvc3ZnPg==" alt="Illustration of a circuit board with a microchip"></div>
+  </div>
+</div>
+
+<div class="stats"><div class="stats-inner">
+  <div class="stat"><b>5</b><span>Core Subjects</span></div>
+  <div class="stat"><b>25+</b><span>Key Topics</span></div>
+  <div class="stat"><b>100%</b><span>Free Access</span></div>
+  <div class="stat"><b>2</b><span>UN SDGs Supported</span></div>
+</div></div>
+
+<section>
+  <div class="title"><h3>Why ECE LearnHub?</h3><p>Everything an electronics student needs, in one place.</p></div>
+  <div class="cards">
+    <div class="card feature"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYjNhNmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZjZmYjUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjI2IiB5PSIyMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjU2IiByeD0iNSIgZmlsbD0iI2ZmZiIvPjxnIHN0cm9rZT0iIzFiM2E2YiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxsaW5lIHgxPSIzNCIgeTE9IjM0IiB4Mj0iNjIiIHkyPSIzNCIvPjxsaW5lIHgxPSIzNCIgeTE9IjQ2IiB4Mj0iNjIiIHkyPSI0NiIvPjxsaW5lIHgxPSIzNCIgeTE9IjU4IiB4Mj0iNTIiIHkyPSI1OCIvPjwvZz48Y2lyY2xlIGN4PSI2NiIgY3k9IjY4IiByPSIxMCIgZmlsbD0iI2Y1N2MwMCIvPjxwYXRoIGQ9Ik02MSA2OCBsNCA0IGw3IC04IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="Notes icon"><h4>Simple Notes</h4><p>Concepts explained in easy language with clear topic-wise organisation.</p></div>
+    <div class="card feature"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlNjUxMDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmE3MjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNDgiIHI9IjI2IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2NTEwMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTM2IDQ4IGgyNCBNNDggMzYgdjI0IiBzdHJva2U9IiNlNjUxMDAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwIi8+PHBhdGggZD0iTTQ4IDM0IGw0IDkgbDEwIDEgbC04IDcgbDMgMTAgbC05IC02IGwtOSA2IGwzIC0xMCBsLTggLTcgbDEwIC0xeiIgZmlsbD0iI2U2NTEwMCIvPjwvc3ZnPg==" alt="Star icon"><h4>Free Access</h4><p>Open to every student, supporting inclusive and quality education.</p></div>
+    <div class="card feature"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDY5NWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNmE2OWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjI0IiB5PSI0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjI2IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTI0IDQ4IGwxNiAtMTIgdjEyIGwxNiAtMTIgdjEyIGwxNiAtMTIgdjI0IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTgiIHk9IjIyIiB3aWR0aD0iOSIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiIvPjxnIGZpbGw9IiMwMDY5NWMiPjxyZWN0IHg9IjMxIiB5PSI1NiIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjQ0IiB5PSI1NiIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjU3IiB5PSI1NiIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjwvZz48L3N2Zz4=" alt="Industry icon"><h4>Industry Ready</h4><p>Topics on IoT, embedded systems and VLSI that connect classrooms to industry.</p></div>
+  </div>
+</section>
+
+<div class="band"><div class="band-inner">
+  <div class="title"><h3>Popular Subjects</h3><p>Start with the most visited subjects.</p></div>
+  <div class="cards">
+    <div class="card"><img class="cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNmExYjlhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWI0N2JjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyMjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNTAgNzAgSDIxNSBBNDAgNDAgMCAwIDEgMjE1IDE1MCBIMTUwIFoiIGZpbGw9IiNmZmZmZmYyMiIvPjxwYXRoIGQ9Ik05MCA5MiBIMTUwIE05MCAxMjggSDE1MCBNMjU1IDExMCBIMzIwIi8+PC9nPgo8ZyBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIj48dGV4dCB4PSI2OCIgeT0iOTgiPkE8L3RleHQ+PHRleHQgeD0iNjgiIHk9IjEzNCI+QjwvdGV4dD48dGV4dCB4PSIzMzUiIHk9IjExNiI+WTwvdGV4dD48L2c+Cjx0ZXh0IHg9IjIwMCIgeT0iMjA1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiNmM2U1ZjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkxvZ2ljIGdhdGVzIC0gRmxpcC1mbG9wcyAtIENvdW50ZXJzPC90ZXh0Pjwvc3ZnPg==" alt="AND logic gate"><div class="body"><h4>Digital Electronics</h4><p>Logic gates, flip-flops and counters.</p></div></div>
+    <div class="card" data-sub><img class="cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmU3ZDMyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjZiYjZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyMjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxnIHN0cm9rZT0iI2ZmZiIgIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ij48bGluZSB4MT0iMTUwIiB5MT0iNTUiIHgyPSIxNTAiIHkyPSI3NSIvPjxsaW5lIHgxPSIxNTAiIHkxPSIxNDUiIHgyPSIxNTAiIHkyPSIxNjUiLz48bGluZSB4MT0iMTc1IiB5MT0iNTUiIHgyPSIxNzUiIHkyPSI3NSIvPjxsaW5lIHgxPSIxNzUiIHkxPSIxNDUiIHgyPSIxNzUiIHkyPSIxNjUiLz48bGluZSB4MT0iMjAwIiB5MT0iNTUiIHgyPSIyMDAiIHkyPSI3NSIvPjxsaW5lIHgxPSIyMDAiIHkxPSIxNDUiIHgyPSIyMDAiIHkyPSIxNjUiLz48bGluZSB4MT0iMjI1IiB5MT0iNTUiIHgyPSIyMjUiIHkyPSI3NSIvPjxsaW5lIHgxPSIyMjUiIHkxPSIxNDUiIHgyPSIyMjUiIHkyPSIxNjUiLz48bGluZSB4MT0iMjUwIiB5MT0iNTUiIHgyPSIyNTAiIHkyPSI3NSIvPjxsaW5lIHgxPSIyNTAiIHkxPSIxNDUiIHgyPSIyNTAiIHkyPSIxNjUiLz48bGluZSB4MT0iMTI1IiB5MT0iODIiIHgyPSIxNDUiIHkyPSI4MiIvPjxsaW5lIHgxPSIyNTUiIHkxPSI4MiIgeDI9IjI3NSIgeTI9IjgyIi8+PGxpbmUgeDE9IjEyNSIgeTE9Ijk4IiB4Mj0iMTQ1IiB5Mj0iOTgiLz48bGluZSB4MT0iMjU1IiB5MT0iOTgiIHgyPSIyNzUiIHkyPSI5OCIvPjxsaW5lIHgxPSIxMjUiIHkxPSIxMTQiIHgyPSIxNDUiIHkyPSIxMTQiLz48bGluZSB4MT0iMjU1IiB5MT0iMTE0IiB4Mj0iMjc1IiB5Mj0iMTE0Ii8+PGxpbmUgeDE9IjEyNSIgeTE9IjEzMCIgeDI9IjE0NSIgeTI9IjEzMCIvPjxsaW5lIHgxPSIyNTUiIHkxPSIxMzAiIHgyPSIyNzUiIHkyPSIxMzAiLz48L2c+PHJlY3QgeD0iMTQ1IiB5PSI3NSIgd2lkdGg9IjExMCIgaGVpZ2h0PSI4MCIgcng9IjgiIGZpbGw9IiMxYjVlMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMTIyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjIwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NQ1U8L3RleHQ+CjxnIHN0cm9rZT0iI2ZmZiIgIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBkPSJNMzAwIDkwIGEzMCAzMCAwIDAgMSAzMCAtMjIiLz48cGF0aCBkPSJNMzAwIDEwOCBhNTAgNTAgMCAwIDEgNTAgLTQwIi8+PC9nPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjEyNSIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8dGV4dCB4PSIyMDAiIHk9IjIwNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSIjZThmNWU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NaWNyb2NvbnRyb2xsZXJzIC0gU2Vuc29ycyAtIElvVDwvdGV4dD48L3N2Zz4=" alt="Microcontroller chip"><div class="body"><h4>Embedded Systems</h4><p>Microcontrollers, sensors and IoT.</p></div></div>
+    <div class="card"><img class="cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDA4MzhmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjZjNmRhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyMjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPjxwb2x5bGluZSBwb2ludHM9IjQwLDEwNS4wIDQxLDEwOS43IDQyLDExNC41IDQzLDExOS4xIDQ0LDEyMy41IDQ1LDEyNy41IDQ2LDEzMS4wIDQ3LDEzMy45IDQ4LDEzNi4wIDQ5LDEzNy4zIDUwLDEzNy43IDUxLDEzNy4yIDUyLDEzNS43IDUzLDEzMy40IDU0LDEzMC4xIDU1LDEyNi4xIDU2LDEyMS4zIDU3LDExNS45IDU4LDExMC4yIDU5LDEwNC4xIDYwLDk3LjkgNjEsOTEuOCA2Miw4NS45IDYzLDgwLjQgNjQsNzUuNiA2NSw3MS40IDY2LDY4LjIgNjcsNjUuOSA2OCw2NC43IDY5LDY0LjYgNzAsNjUuNyA3MSw2Ny45IDcyLDcxLjIgNzMsNzUuNSA3NCw4MC42IDc1LDg2LjYgNzYsOTMuMSA3NywxMDAuMCA3OCwxMDcuMiA3OSwxMTQuMyA4MCwxMjEuMyA4MSwxMjcuOCA4MiwxMzMuOCA4MywxMzkuMCA4NCwxNDMuMyA4NSwxNDYuNiA4NiwxNDguNiA4NywxNDkuNSA4OCwxNDkuMSA4OSwxNDcuNSA5MCwxNDQuNyA5MSwxNDAuNyA5MiwxMzUuOCA5MywxMzAuMCA5NCwxMjMuNSA5NSwxMTYuNCA5NiwxMDkuMSA5NywxMDEuNiA5OCw5NC4zIDk5LDg3LjMgMTAwLDgwLjggMTAxLDc1LjAgMTAyLDcwLjEgMTAzLDY2LjIgMTA0LDYzLjQgMTA1LDYxLjggMTA2LDYxLjQgMTA3LDYyLjIgMTA4LDY0LjIgMTA5LDY3LjMgMTEwLDcxLjUgMTExLDc2LjUgMTEyLDgyLjMgMTEzLDg4LjYgMTE0LDk1LjQgMTE1LDEwMi4yIDExNiwxMDkuMSAxMTcsMTE1LjggMTE4LDEyMi4wIDExOSwxMjcuNyAxMjAsMTMyLjcgMTIxLDEzNi44IDEyMiwxMzkuOSAxMjMsMTQyLjAgMTI0LDE0My4wIDEyNSwxNDMuMCAxMjYsMTQxLjkgMTI3LDEzOS44IDEyOCwxMzYuNyAxMjksMTMyLjkgMTMwLDEyOC40IDEzMSwxMjMuMyAxMzIsMTE3LjggMTMzLDExMi4xIDEzNCwxMDYuNCAxMzUsMTAwLjggMTM2LDk1LjQgMTM3LDkwLjUgMTM4LDg2LjEgMTM5LDgyLjQgMTQwLDc5LjQgMTQxLDc3LjIgMTQyLDc1LjkgMTQzLDc1LjQgMTQ0LDc1LjcgMTQ1LDc2LjkgMTQ2LDc4LjggMTQ3LDgxLjMgMTQ4LDg0LjUgMTQ5LDg4LjEgMTUwLDkyLjAgMTUxLDk2LjEgMTUyLDEwMC40IDE1MywxMDQuNiAxNTQsMTA4LjcgMTU1LDExMi41IDE1NiwxMTUuOSAxNTcsMTE4LjkgMTU4LDEyMS40IDE1OSwxMjMuMyAxNjAsMTI0LjcgMTYxLDEyNS40IDE2MiwxMjUuNiAxNjMsMTI1LjIgMTY0LDEyNC4yIDE2NSwxMjIuNyAxNjYsMTIwLjggMTY3LDExOC42IDE2OCwxMTYuMSAxNjksMTEzLjQgMTcwLDExMC41IDE3MSwxMDcuNyAxNzIsMTA0LjkgMTczLDEwMi4yIDE3NCw5OS43IDE3NSw5Ny40IDE3Niw5NS41IDE3Nyw5My45IDE3OCw5Mi42IDE3OSw5MS44IDE4MCw5MS4zIDE4MSw5MS4zIDE4Miw5MS42IDE4Myw5Mi4yIDE4NCw5My4yIDE4NSw5NC41IDE4Niw5Ni4wIDE4Nyw5Ny43IDE4OCw5OS41IDE4OSwxMDEuNCAxOTAsMTAzLjQgMTkxLDEwNS40IDE5MiwxMDcuMyAxOTMsMTA5LjEgMTk0LDExMC44IDE5NSwxMTIuMyAxOTYsMTEzLjYgMTk3LDExNC43IDE5OCwxMTUuNSAxOTksMTE2LjAgMjAwLDExNi4yIDIwMSwxMTYuMSAyMDIsMTE1LjcgMjAzLDExNS4xIDIwNCwxMTQuMSAyMDUsMTEzLjAgMjA2LDExMS41IDIwNywxMDkuOSAyMDgsMTA4LjIgMjA5LDEwNi4zIDIxMCwxMDQuMyAyMTEsMTAyLjMgMjEyLDEwMC4zIDIxMyw5OC40IDIxNCw5Ni42IDIxNSw5NS4wIDIxNiw5My42IDIxNyw5Mi41IDIxOCw5MS43IDIxOSw5MS4yIDIyMCw5MS4xIDIyMSw5MS40IDIyMiw5Mi4xIDIyMyw5My4yIDIyNCw5NC42IDIyNSw5Ni40IDIyNiw5OC42IDIyNywxMDEuMCAyMjgsMTAzLjYgMjI5LDEwNi40IDIzMCwxMDkuMyAyMzEsMTEyLjIgMjMyLDExNS4wIDIzMywxMTcuNiAyMzQsMTIwLjAgMjM1LDEyMi4xIDIzNiwxMjMuOCAyMzcsMTI1LjAgMjM4LDEyNS43IDIzOSwxMjUuOCAyNDAsMTI1LjMgMjQxLDEyNC4yIDI0MiwxMjIuNSAyNDMsMTIwLjIgMjQ0LDExNy40IDI0NSwxMTQuMSAyNDYsMTEwLjQgMjQ3LDEwNi40IDI0OCwxMDIuMiAyNDksOTguMCAyNTAsOTMuNyAyNTEsODkuNiAyNTIsODUuOSAyNTMsODIuNSAyNTQsNzkuNiAyNTUsNzcuNCAyNTYsNzUuOSAyNTcsNzUuMiAyNTgsNzUuMyAyNTksNzYuMyAyNjAsNzguMSAyNjEsODAuOCAyNjIsODQuMyAyNjMsODguNCAyNjQsOTMuMSAyNjUsOTguMyAyNjYsMTAzLjkgMjY3LDEwOS42IDI2OCwxMTUuNCAyNjksMTIxLjAgMjcwLDEyNi4zIDI3MSwxMzEuMSAyNzIsMTM1LjMgMjczLDEzOC43IDI3NCwxNDEuMiAyNzUsMTQyLjggMjc2LDE0My4zIDI3NywxNDIuOCAyNzgsMTQxLjEgMjc5LDEzOC40IDI4MCwxMzQuNyAyODEsMTMwLjEgMjgyLDEyNC43IDI4MywxMTguNyAyODQsMTEyLjEgMjg1LDEwNS4zIDI4Niw5OC40IDI4Nyw5MS41IDI4OCw4NS4wIDI4OSw3OC45IDI5MCw3My41IDI5MSw2OS4wIDI5Miw2NS40IDI5Myw2Mi44IDI5NCw2MS41IDI5NSw2MS40IDI5Niw2Mi40IDI5Nyw2NC43IDI5OCw2OC4yIDI5OSw3Mi43IDMwMCw3OC4xIDMwMSw4NC4zIDMwMiw5MS4xIDMwMyw5OC40IDMwNCwxMDUuOCAzMDUsMTEzLjIgMzA2LDEyMC40IDMwNywxMjcuMiAzMDgsMTMzLjMgMzA5LDEzOC43IDMxMCwxNDMuMSAzMTEsMTQ2LjQgMzEyLDE0OC41IDMxMywxNDkuNCAzMTQsMTQ5LjEgMzE1LDE0Ny42IDMxNiwxNDQuOCAzMTcsMTQxLjAgMzE4LDEzNi4yIDMxOSwxMzAuNSAzMjAsMTI0LjIgMzIxLDExNy40IDMyMiwxMTAuMyAzMjMsMTAzLjIgMzI0LDk2LjEgMzI1LDg5LjQgMzI2LDgzLjIgMzI3LDc3LjcgMzI4LDczLjAgMzI5LDY5LjMgMzMwLDY2LjcgMzMxLDY1LjEgMzMyLDY0LjcgMzMzLDY1LjQgMzM0LDY3LjIgMzM1LDcwLjAgMzM2LDczLjggMzM3LDc4LjMgMzM4LDgzLjUgMzM5LDg5LjIgMzQwLDk1LjIgMzQxLDEwMS40IDM0MiwxMDcuNSAzNDMsMTEzLjQgMzQ0LDExOC45IDM0NSwxMjMuOSAzNDYsMTI4LjMgMzQ3LDEzMS45IDM0OCwxMzQuNiAzNDksMTM2LjUgMzUwLDEzNy40IDM1MSwxMzcuNCAzNTIsMTM2LjUgMzUzLDEzNC43IDM1NCwxMzIuMiAzNTUsMTI5LjAgMzU2LDEyNS4yIDM1NywxMjEuMCAzNTgsMTE2LjUgMzU5LDExMS44IDM2MCwxMDcuMSIgc3Ryb2tlPSIjZmZmIiAgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwb2x5bGluZSBwb2ludHM9IjQwLDc3LjAgNDQsNzUuMCA0OCw3My4xIDUyLDcxLjIgNTYsNjkuNCA2MCw2Ny43IDY0LDY2LjEgNjgsNjQuNyA3Miw2My40IDc2LDYyLjMgODAsNjEuNSA4NCw2MC44IDg4LDYwLjQgOTIsNjAuMiA5Niw2MC4zIDEwMCw2MC41IDEwNCw2MS4wIDEwOCw2MS43IDExMiw2Mi43IDExNiw2My44IDEyMCw2NS4xIDEyNCw2Ni42IDEyOCw2OC4yIDEzMiw3MC4wIDEzNiw3MS44IDE0MCw3My43IDE0NCw3NS43IDE0OCw3Ny43IDE1Miw3OS42IDE1Niw4MS42IDE2MCw4My40IDE2NCw4NS4yIDE2OCw4Ni45IDE3Miw4OC40IDE3Niw4OS44IDE4MCw5MS4wIDE4NCw5Mi4wIDE4OCw5Mi44IDE5Miw5My4zIDE5Niw5My43IDIwMCw5My44IDIwNCw5My43IDIwOCw5My4zIDIxMiw5Mi44IDIxNiw5Mi4wIDIyMCw5MS4wIDIyNCw4OS44IDIyOCw4OC40IDIzMiw4Ni45IDIzNiw4NS4yIDI0MCw4My40IDI0NCw4MS42IDI0OCw3OS42IDI1Miw3Ny43IDI1Niw3NS43IDI2MCw3My43IDI2NCw3MS44IDI2OCw3MC4wIDI3Miw2OC4yIDI3Niw2Ni42IDI4MCw2NS4xIDI4NCw2My44IDI4OCw2Mi43IDI5Miw2MS43IDI5Niw2MS4wIDMwMCw2MC41IDMwNCw2MC4zIDMwOCw2MC4yIDMxMiw2MC40IDMxNiw2MC44IDMyMCw2MS41IDMyNCw2Mi4zIDMyOCw2My40IDMzMiw2NC43IDMzNiw2Ni4xIDM0MCw2Ny43IDM0NCw2OS40IDM0OCw3MS4yIDM1Miw3My4xIDM1Niw3NS4wIDM2MCw3Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmUwODIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDAsMTMzLjAgNDQsMTM1LjAgNDgsMTM2LjkgNTIsMTM4LjggNTYsMTQwLjYgNjAsMTQyLjMgNjQsMTQzLjkgNjgsMTQ1LjMgNzIsMTQ2LjYgNzYsMTQ3LjcgODAsMTQ4LjUgODQsMTQ5LjIgODgsMTQ5LjYgOTIsMTQ5LjggOTYsMTQ5LjcgMTAwLDE0OS41IDEwNCwxNDkuMCAxMDgsMTQ4LjMgMTEyLDE0Ny4zIDExNiwxNDYuMiAxMjAsMTQ0LjkgMTI0LDE0My40IDEyOCwxNDEuOCAxMzIsMTQwLjAgMTM2LDEzOC4yIDE0MCwxMzYuMyAxNDQsMTM0LjMgMTQ4LDEzMi4zIDE1MiwxMzAuNCAxNTYsMTI4LjQgMTYwLDEyNi42IDE2NCwxMjQuOCAxNjgsMTIzLjEgMTcyLDEyMS42IDE3NiwxMjAuMiAxODAsMTE5LjAgMTg0LDExOC4wIDE4OCwxMTcuMiAxOTIsMTE2LjcgMTk2LDExNi4zIDIwMCwxMTYuMiAyMDQsMTE2LjMgMjA4LDExNi43IDIxMiwxMTcuMiAyMTYsMTE4LjAgMjIwLDExOS4wIDIyNCwxMjAuMiAyMjgsMTIxLjYgMjMyLDEyMy4xIDIzNiwxMjQuOCAyNDAsMTI2LjYgMjQ0LDEyOC40IDI0OCwxMzAuNCAyNTIsMTMyLjMgMjU2LDEzNC4zIDI2MCwxMzYuMyAyNjQsMTM4LjIgMjY4LDE0MC4wIDI3MiwxNDEuOCAyNzYsMTQzLjQgMjgwLDE0NC45IDI4NCwxNDYuMiAyODgsMTQ3LjMgMjkyLDE0OC4zIDI5NiwxNDkuMCAzMDAsMTQ5LjUgMzA0LDE0OS43IDMwOCwxNDkuOCAzMTIsMTQ5LjYgMzE2LDE0OS4yIDMyMCwxNDguNSAzMjQsMTQ3LjcgMzI4LDE0Ni42IDMzMiwxNDUuMyAzMzYsMTQzLjkgMzQwLDE0Mi4zIDM0NCwxNDAuNiAzNDgsMTM4LjggMzUyLDEzNi45IDM1NiwxMzUuMCAzNjAsMTMzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTA4MiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiLz4KPHRleHQgeD0iMjAwIiB5PSIyMDUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2UwZjdmYSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QU0gLSBGTSAtIE1vZHVsYXRpb24gdGVjaG5pcXVlczwvdGV4dD48L3N2Zz4=" alt="Amplitude modulated wave"><div class="body"><h4>Analog Communication</h4><p>AM, FM and modulation techniques.</p></div></div>
+  </div>
+</div></div>
+
+<section>
+  <div class="title"><h3>Sustainable Development Goals</h3><p>This project supports the United Nations goals below.</p></div>
+  <div class="sdg">
+    <div class="sdg-item"><img src="data:image/png;base64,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" alt="SDG 4 Quality Education"><div><h4>SDG 4 - Quality Education</h4><p>Free and easily accessible study material for all students.</p></div></div>
+    <div class="sdg-item"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAEsCAIAAABhTr74AAAPuUlEQVR4nO3dfZBVZR3A8d9zdhfCfEmZTFF8oxZ5EUxLxZdBHN9KxgRjMmfNMjNlxnfF16YGxUZKEbMtNauBVVNTalKaJENNBRUdhNFggdAUkbQwxkR5OU9/nG257N577vnde/ae5zzn+/lLL3fPnnPueb7n5d571lhrBQA0gqxnAED+EA4AaoQDgBrhAKDWXPNPhpNbU5wPAJkI2jtr+CmjfVeFXgBeUhVEEQ6SAXgvYT6SXuOgGkARJBzpicJBNYDiSDLeq4eDagBFU3XUVwkH1QCKKX7sx4WDagBFFlOAiuGgGgAqdaB8OKgGgEjZGvCRcwBqZcLB4QaAUr2bwBEHALXav+S2zcC9zZlTTXM/+/GHtuNa2fBeCtME4LCe31Wp4TzFXPRr+dOddvkCM3SMHHKyvf/76c0eAFeUfo0lhVMVs/cwu+IFEbErXjBDx9Q/QQCOSyEcds1yM+o4ETGjT5CdBtY/QQCOSyMcHdfK4RPMJbNl4CDZurn+CQJwXAoXR80Xx9t7LpYtm2X3/czoE+ufIADHpfF27D4HmRFjRcQcMdEu+kMKEwTgtjROVeZMN8efG1z5oHxiR/v0/fVPEIDj0vgcx7tvhLeckcJ0AOQEnxwFoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoEY4AKgRDgBqhAOAGuEAoNac9QzAOUF7Z+8Hw8mtjZ8TOItwoEvZXvT+VwoC4VQFkfhq1PZMeIxwQN0C2gHCUXS1VYB2FBzhKLR6xj/tKDLCUVz1j3zaUVi8q1JQ8WO+x1snMU8O2jt5n6WACAe2U7YC0YMcX6AbpyrYJv7YgSMLdCMcRZTusQNHIgVEONAlyQEFBx2IEA4AalwcxXYqnXdwrIFSHHEAUCMcANQIB7okeXOEN1AQIRxFlO4FCy5/FBDhwDYJ7+UDEA4kQjVQinAUVFrnF5ynFBPhKK76xzzVKCzCUWj1jHyqUWSEo+hqG/9Uo+AIB9QVoBogHBDRtIBqQPiSG7rF3+aLXqAURxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcABQIxwA1AgHADXCAUCNcCCRoL0z61mAQ5qzngFkL2EUSp8WTm7ts9lBDhAOtbLDLKcDqebjiOgHfVrqnC5LVoy1tvT/WX2VJBxjeVmBKZ56eLbIeVmcxitdgVzjSCT5MHP/WkDQ3pnuTKY+wb7g0yvoAsJRnXZLcnnL67t582mpXV4WRxCOKmrbhtzc8vp6rnxaajeXxR2EI049W49rW15j5senpXZtWZxCOCqqf7txZ8tr5Jz4tNTuLItreFelvPgtpsdaUj258VLZ+sPJrarpOL7U+XoFHVG6lvgch07ZbSh60M29U/K5qroUqsUM2jvdHG+5ewXdxKmKQvxuysFxkvyTC8lnPvmTHRyH8XPu4CvoLI44ykj3PX9n971Sx1BxfBed7uvi8iuYFY44kqpn08nkI1JVf2P9g6HqFFwrS/RCxLwcBCIhjjgax6mvSKT1e7UXTfuUO3PiPcJRo7S20T7a9TXybYL4dvTRcT6NyBbhcJRThycZ6tNAcPGiZoQjTxIenjT+UwmpHHRwEJEjhCMpl/dO+RpyLs+ty/PmFMJRRpILfmUjUuTNrupBRyNnJl3O7jAyRDgU4g86Ys4jnBo2fXH1xKkFjFfDK4jeCIdO2Vvm1fyJCXe2VJ/ucxP/4bTaXkH0wJfcKkrru2GZ/N4iaMzHzxgR3UrXJ+GIU+eWl+7KLHJQal6TTr2CeUc4FGre8hqzJj2riVMfFWMs9EA4dGrY8jJcjXlJSSNXUb5eQWdxPw6d3N3Dxk0ZrhZewdQRjkSSb3kub3N9/eaOa288l/LjFXQH4Uiqe3vy71sk2ptr5HRhPX4FG49wqLGF5R2vYP24kY9vavtkpOoUI/6zVdq5Qh4RDtRyjcPZaxloDMJRLL0HfPxhQvLjF1JSKIQD5XUng7MM9EY4PBQ/1EsPDeo8TOj+cf6gUdEQjuJKfi2Tr6KjBz5y7q3Uv6NR2wTZoryx3bFqhvMBB8WMcxKAboTDWy6McxfmAX2BcGCbquOcECBCOHymGuepR4HKeIxweC756K36B25VfwGXaviNL7n5T/Vtd+7TiSQ44igERjLSRTgKocEf0+JTYd4jHADUCIf/Mtn/c9DhN8LhuQwHMO3wGOHwWc332kgomghfgSsgwlFEpffaqC0fPX6Qd22Khs9xeKu2D2ulft/QoL2TrPiHr9X7KZP7BnOzYr/xtXrPZTWAudhRHISjQBqw2+fIoiAIh2+c3bc7O2OoAeHwigtXGThhKQLC4Q8XqlH119EOPxAO/2Vy3YGLHX4jHJ7I0Z48R7OKSgiHD9w5SUn4q2lH3hGO3HOzGlVngHbkGuHwVubViDgyG0gX4ci3XO+3cz3zBUc4cszlk5RSnLD4h3DkVV6qEaEdniEcvnGwGhFnZww1IBy55Nle2rPFKQLCkT/5OkkpxQmLNwhHzuS3GhHa4QfC4YlcVCOSo1lFJYQjT7zfJ3u/gN4gHLmR95OUUpyw5B13OXdI2TETjTGfqhEJJ7dWWqjoxugxawOZ4y7n2atnH5v316vmZc/7gucRdzl3CEfmtWG9ZYtwZKnOrd+DvW49i0A7MkQ4MkM1IrQjjwhHNqhGWmhHJghHBurf1n0aLayNPCIcjRa/lUd/BT7JAYUfoyXhUlRdJ36sjRwhHK4oHRsMgx6iFZIwqWgAwuEExkNyrCsXEI6GSnIokfxwI+8HJqr5r/rkvK+NfCEc2SvdhbL1J/kaCwcdmSMcbqk0JAo1VFgJ7iMczul9CbCAA6b3GijgSnAZ4XAU46Qbq8JBhMNd0YAp7LAp+OI7jnBkL8m9Nopz0bR0SStVozhrw1mEo6HS3X/mfW/M2sgvwuGE+F1o0XawrA33cetAV3R/qrr3gwXE2nActw7MQCoDwJtXirWRF9w6MGP1b+U+jRPWRh4RjmzUs637N05YG7lDODJT2xbv6zhhbeQL4ciSdrv3e5ywNnKEcGQs+dZfhHHC2sgL3o7NXvzHQ4s2QlgbuUA4HMKoKMXacBmnKgDUCAcANcIBQI1wAFAjHADUCAcANcIBQI1wAFAjHADUCAcAtXQ+ch7c8lJ4+aEiEsxcalcvtred1evxJfL6EmutaW6xzzxoFz5S+q/b/ffgEea0K6SpWcKtdvY1Zt+RZtzZIiJDDpVVL4mIfbLDfHO6vL5EjJH+nwx/e5N88O/g27eF004VG4pIcPUj4ayr5e1OEZG9h5nTrpCmFtPUFN57vaxbrZnn8o+bMaebY9tky2ZpbrHzZ9mFc8yEKbJutX3uoeiZ5sJf2Tk3y1vLzFGTzNd+EF4/Vja8Zw4+ocyCtE2rNM2YGQAyl/Z3VbZsMk3N0nq47Xx++8c3hzPaRMT2G2AuuNNs2mhf/mPZCQRn/TBsP0/ef8d8/iQz8Sp7zyV28TyJhs2Mtug5pm1a138Pag3OuTW8cbx9e4U59Et20WNm5LH23X90VUMkOOfW8M7Jsm61LfvLqsxzmcfN8GPMkZPC286WjRtkwM7B5Lvk/XV26Xwz7hsShaP/Dma3QfatZSIiBx1nn5xlRoy1Cx62i+eVXZCK01z2XMUZA7KW/qmKfXSmGX9RxX/etNHOmd617y1rp4HS0l9E7JIn7FMdVX7Z2hWyy2dExM69w5x8gZjAnHS+nXvHtieEWyXoimMw9QntPJd5/IRzwzk3y8YNIiIbN4RzpsuJ58nfXzaDh0vQJCLmwCPta0+LiPQbIP13sM8+KAeNq7IUZacZO2NAtvogHMsXiohpPaLiM9Ysk0/vU/HHf39LcPl9pu0mM+QLsnJR/O8yw462nQtERN5ZZdcsN2feYNe/LWtXdj8h/OVlwWX3Bt+bG1zaIbsNMuf/TDXPvR83ewyRN1/b9ow3XzV7flbCrXb1Ytn/YBGRkePklSdExAw/Wl59WtatNgP3kuaWuKUoO83YGQOy1ScXR+2jt8ftJ4NmCbdU/NmFj4RTvyyrXjKTrjOnXFj+Sc0twaUdwRW/Md+61T5wQ9cPzr3DHHm6fewnpU80p1xo5/40vPGUcEabfPyh/fkF2nmusixiJLpN/NK/mBFjRcTsP9qufFFEZNTx5rCvBFMekl12N587rPIUKk8z0QwAGeibcHQ+b8OtZmiF/eR+o+yaThERG0aH9xI0SbhVRGTH3eSAQ+TD/9gFD4czzzbHfL38FLZsDme0hT8+wz5+lxkzsevBdavlo/+WXv4UEdN6hH2qQ2zcJY74ee7xuF27UgaP2PbP+wy3a1eIiH31r+bAMTJ4uH3zNQm3StBkdt8vvOnUcPokO+tqGRl3tlJpmvEzBmSor96OtY/ebsZfXOYfdtglmHClzLtbROwbS82BR4mIGX6MfWNJ9HPBuTNl1z1FRHb8lKxfW+W3LHtW9h0V94z1a2X/0XXO83aPz/tFMGGKDNhJRGTAzsFpU+Txu0VENm6wmzaaMV+VV/4sInLAIXbNsq4fX7nIDDs67hdXmma1GQOy0md3AFv5ot2y2TT3+//vaQku7bDWmqYW+/hd0dsE9oGpQds0c/J3RSTsuE5E5IP19r7rg+/cbjd9JDYMZ19T5besW232GmpNEL0R21t473XBxKtExNpQ/vm6bp7LPW7/9ozsukdwyWzZskmaW+z82Xb5gq6nLZ1vxl8c/u5HImJGHy/LF3Y9vmmjfPAv2WOIvLOq7K+Nm2b8jAEZ4S+5AUiEv+QGoC6EA4Aa4QCgRjgAqBEOAGqEA4Aa4QCgRjgAqBEOAGqEA4Aa4QCgRjgAqBEOAGo9w1H6BTgAiPQoA0ccANQIBwC1MuHgbAVAqd5N4IgDgFr5cHDQASBStgYVjzhoB4BKHYg7VaEdQJHFFKDKNQ7aARRT/NivfnGUdgBFU3XUJ3pXhXYAxZFkvCd9O5Z2AEWQcKT3/EtuVfGn3gAvqQ4O1OHoRkEAD9R2MlF7OAAUFh85B6BGOACoEQ4Aav8D4o2ADMD2YB0AAAAASUVORK5CYII=" alt="SDG 9 Industry, Innovation and Infrastructure"><div><h4>SDG 9 - Industry, Innovation and Infrastructure</h4><p>Promotes technical skills and innovation among future engineers.</p></div></div>
+  </div>
+</section>
+
+<div class="cta">
+  <h3>Ready to start learning?</h3>
+  <p>Browse the subject list and pick a topic today.</p>
+  <a href="courses.html" class="btn">View All Courses</a>
+</div>
+<footer>
+  <div class="foot-inner">
+    <div><h5>ECE LearnHub</h5><p>Free learning resources for<br>Electronics &amp; Communication students.</p></div>
+    <div><h5>Quick Links</h5><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="contact.html">Contact</a></div>
+    <div><h5>Institution</h5><p>Dept. of ECE<br>Global Academy of Technology<br>Bengaluru - 560098</p></div>
+  </div>
+  <div class="copy">&copy; 2026 ECE LearnHub | Mini Project - Essentials of Information Technology | VTU, Belagavi</div>
+</footer>
+</body>
+</html>
